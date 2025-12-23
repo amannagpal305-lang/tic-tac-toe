@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tic Tac toe</title>
+        <link rel="stylesheet" href="tictactoe.css">
+    </head>
+    <body>
+        <!-- Modal for names & settings -->
+        <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-content">
+                <h2 id="modal-title">Game Settings</h2>
+                <label>Player X name
+                    <input id="player-x-input" type="text" placeholder="Your name (X)" maxlength="20">
+                </label>
+                <label>Player O name
+                    <input id="player-o-input" type="text" placeholder="Opponent name (O)" maxlength="20">
+                </label>
+                <label class="checkbox-row"><input id="player-o-ai-checkbox" type="checkbox"> Make Player O the AI</label>
+                <label>AI Difficulty
+                    <select id="ai-mode-select">
+                        <option value="easy">Easy (random)</option>
+                        <option value="hard">Hard (win/block)</option>
+                        <option value="difficult">Difficult (mostly perfect)</option>
+                        <option value="extreme">Extremely Difficult (perfect)</option>
+                    </select>
+                </label>
+                <label>Theme
+                    <div id="modal-theme-list" class="theme-grid"></div>
+                </label>
+                <div class="modal-actions">
+                    <button id="start-game-button">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authentication: Login -->
+        <div id="auth-login" class="auth-screen" aria-hidden="false">
+            <div class="auth-bg"></div>
+            <div class="auth-card">
+                <h2 class="auth-title">Login to Play</h2>
+                <label class="auth-label">Email
+                    <input id="login-email" type="email" placeholder="you@example.com" required>
+                </label>
+                <label class="auth-label">Password
+                    <div class="input-row">
+                        <input id="login-password" type="password" placeholder="Password" required>
+                        <button type="button" class="toggle-pass" data-target="login-password" aria-pressed="false">Show</button>
+                    </div>
+                </label>
+                <button id="login-button" class="auth-btn">Login</button>
+                <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+                <p class="auth-switch"><button id="guest-button" class="auth-btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Play as Guest</button></p>
+                <p class="auth-switch"><a href="#" id="show-forgot">Forgot password?</a></p>
+            </div>
+        </div>
+
+        <!-- Authentication: Sign Up -->
+        <div id="auth-signup" class="auth-screen" aria-hidden="true" style="display:none">
+            <div class="auth-bg"></div>
+            <div class="auth-card">
+                <h2 class="auth-title"> create an account</h2>
+                <label class="auth-label">Username
+                    <input id="signup-username" type="text" placeholder="Choose a name" maxlength="20" required>
+                </label>
+                <label class="auth-label">Email
+                    <input id="signup-email" type="email" placeholder="you@example.com" required>
+                </label>
+                <label class="auth-label">Password
+                    <div class="input-row">
+                        <input id="signup-password" type="password" placeholder="Password" required>
+                        <button type="button" class="toggle-pass" data-target="signup-password" aria-pressed="false">Show</button>
+                    </div>
+                </label>
+                <button id="signup-button" class="auth-btn">Sign Up</button>
+                <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+
+        <!-- Forgot password modal -->
+        <div id="forgot-modal" class="modal" role="dialog" aria-modal="true" style="display:none">
+            <div class="modal-content">
+                <h2 id="forgot-title">Reset Password</h2>
+                <div id="forgot-step-email">
+                    <label class="auth-label">Enter your email
+                        <input id="forgot-email" type="email" placeholder="you@example.com" required>
+                    </label>
+                    <div class="modal-actions">
+                        <button id="forgot-next">Next</button>
+                        <button id="forgot-cancel">Cancel</button>
+                    </div>
+                </div>
+                <div id="forgot-step-reset" style="display:none">
+                    <label class="auth-label">New password
+                        <input id="forgot-new-password" type="password" placeholder="New password" required>
+                    </label>
+                    <label class="auth-label">Confirm password
+                        <input id="forgot-confirm-password" type="password" placeholder="Confirm password" required>
+                    </label>
+                    <div class="modal-actions">
+                        <button id="forgot-submit">Reset Password</button>
+                        <button id="forgot-back">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome full-screen overlay -->
+        <div id="welcome" class="welcome-overlay" aria-hidden="true" style="display:none">
+            <div class="welcome-bg"></div>
+            <div class="welcome-content">
+                <div class="welcome-card">
+                    <h1 class="welcome-title">Welcome, <span id="welcome-username">Player</span></h1>
+                    <p class="welcome-sub">Sharpen your mind — play Tic Tac Toe with friends or challenge a clever AI.</p>
+                    <div class="welcome-features">
+                        <div class="feat">• Smooth animations</div>
+                        <div class="feat">• Multiple AI difficulties</div>
+                        <div class="feat">• Undo & score tracking</div>
+                    </div>
+                    <div class="welcome-actions welcome-cta">
+                        <button id="welcome-start" class="btn-start">Play vs AI</button>
+                        <button id="play-local" class="btn-ghost">Play with Friend</button>
+                        <button id="welcome-continue" class="btn-small">Continue as Guest</button>
+                    </div>
+                    <div class="welcome-note">Tip: Share game states with friends via the Share buttons below.</div>
+                </div>
+            </div>
+            <!-- floating symbols -->
+            <div class="floating-container" aria-hidden="true">
+                <div class="floating symbol-x">X</div>
+                <div class="floating symbol-o">O</div>
+                <div class="floating symbol-x">X</div>
+                <div class="floating symbol-o">O</div>
+                <div class="floating symbol-x">X</div>
+            </div>
+        </div>
+
+        <!-- Result popup shown on win or tie -->
+        <div id="result-modal" class="modal" role="dialog" aria-modal="true" style="display:none">
+            <div class="modal-content">
+                <h2 id="result-title">Result</h2>
+                <p id="result-text"></p>
+                <div class="modal-actions">
+                    <button id="result-playagain">Play Again</button>
+                    <button id="result-replay">Replay Match</button>
+                    <button id="result-settings">Settings</button>
+                    <button id="result-close">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="app">
+            <header class="topbar">
+                <h1>Tic Tac Toe</h1>
+                <div class="topbar-controls">
+                    <select id="theme-select" aria-label="Theme selector" class="theme-select">
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                    </select>
+                    <button id="open-settings-button" class="settings-button">Settings</button>
+                    <button id="signout-button" class="signout-button">Sign Out</button>
+                </div>
+            </header>
+            <hr>
+
+            <div id="scoreboard">
+                <div id="player-x-panel" class="score"><span class="score-label"><span id="player-x-name">X</span>:</span> <span id="score-x">0</span></div>
+                <div id="player-o-panel" class="score"><span class="score-label"><span id="player-o-name">O</span>:</span> <span id="score-o">0</span></div>
+                <div class="score"><span class="score-label">Ties:</span> <span id="score-ties">0</span></div>
+                <button id="reset-scores-button">Reset Scores</button>
+            </div>
+
+            <div id="message" aria-live="polite"></div>
+
+            <div id="turn-row" style="display:flex;align-items:center;gap:10px;justify-content:center;">
+                <div id="turn-indicator">Ready</div>
+                <div id="ai-thinking" class="ai-thinking" aria-hidden="true" style="display:none">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <div id="game-board">
+                <div data-cell-index="0" class="game-cell"></div>
+                <div data-cell-index="1" class="game-cell"></div>
+                <div data-cell-index="2" class="game-cell"></div>
+                <div data-cell-index="3" class="game-cell"></div>
+                <div data-cell-index="4" class="game-cell"></div>
+                <div data-cell-index="5" class="game-cell"></div>
+                <div data-cell-index="6" class="game-cell"></div>
+                <div data-cell-index="7" class="game-cell"></div>
+                <div data-cell-index="8" class="game-cell"></div>
+            </div>
+            <div class="controls">
+                <button id="undo-button" title="Undo last move">Undo</button>
+                <button id="hint-button" title="Get a hint">Hint (2)</button>
+                <button id="game-restart-button">Restart Game</button>
+                <button id="share-game-button" title="Share this game state with someone">Copy Link</button>
+                <button id="share-whatsapp-button" title="Share via WhatsApp">WhatsApp</button>
+                <button id="share-instagram-button" title="Share via Instagram">Instagram</button>
+                <button id="share-generic-button" title="Share via other apps">Share...</button>
+            </div>
+        </div>
+
+        <script src="tictactoe.js"></script>
+    </body>
+</html>
